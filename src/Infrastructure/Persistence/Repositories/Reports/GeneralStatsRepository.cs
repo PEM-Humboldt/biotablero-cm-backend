@@ -187,11 +187,10 @@ public class GeneralStatsRepository(GeneralContext dbContext) : IGeneralStatsRep
         await dbContext.TopicTags
             .Where(e => e.Topic!.Initiative!.Enabled && e.Tag!.CategoryId == (int)TagCategoryEnum.Ecosystem &&
                 (departmentId == null ||
-                    e.Topic!.Initiative.MainLocationId == departmentId ||
-                    e.Topic!.Initiative.InitiativeLocations!.Any(e =>
+                    e.Topic.TopicLocations!.Any(e =>
                         (e.LocationId == departmentId && e.Location!.Level == (byte)LocationLevel.Department) ||
                         (e.Location!.ParentId == departmentId && e.Location.Level == (byte)LocationLevel.Municipality))) &&
-                (initiativeId == null || e.Topic!.InitiativeId == initiativeId))
+                (initiativeId == null || e.Topic.InitiativeId == initiativeId))
             .Select(e => e.Tag!)
             .Distinct()
             .ToListAsync(ct);

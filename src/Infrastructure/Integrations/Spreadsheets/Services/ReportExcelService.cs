@@ -134,7 +134,7 @@ public class ReportExcelService<TDto>(IServiceProvider serviceProvider) : IRepor
         else
         {
             var valueStr = value.ToString() ?? string.Empty;
-            cell.Value = valueStr.Length <= MaxCharactersByCell ? valueStr : cell.Value = valueStr[..MaxCharactersByCell];
+            cell.Value = valueStr.Length <= MaxCharactersByCell ? valueStr : valueStr[..MaxCharactersByCell];
         }
     }
 }
