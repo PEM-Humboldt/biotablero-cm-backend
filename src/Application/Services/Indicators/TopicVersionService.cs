@@ -81,6 +81,7 @@ public class TopicVersionService : ServiceRead<TopicVersion, TopicVersionDto, in
         await entityRepository.UpdateAsync(entity, ct);
 
         entityData = mapper.Map(entity);
+        entityData.Groups = null;
 
         logger.AddLog(LogType.Update, "Updated topic version", "{@EntityData}", entityData);
 
