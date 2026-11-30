@@ -2,19 +2,22 @@
     "id": "234d0115-645b-4854-b84f-f01ba3bbc1c1",
     "realm": "bt-cm",
     "enabled": true,
+    "sslRequired": "none",
     "registrationAllowed": true,
     "verifyEmail": true,
     "roles": {
         "realm": [
             {
-                "name": "User",
-                "description": "User role",
+                "id": "dc410540-7293-4323-a7f8-71f13b805b05",
+                "name": "uma_authorization",
+                "description": "${role_uma_authorization}",
                 "composite": false,
                 "clientRole": false,
                 "containerId": "234d0115-645b-4854-b84f-f01ba3bbc1c1",
                 "attributes": {}
             },
             {
+                "id": "a7c7a226-259f-46ef-ad78-3516f3f509f4",
                 "name": "Admin",
                 "description": "Admin role",
                 "composite": false,
@@ -23,6 +26,7 @@
                 "attributes": {}
             },
             {
+                "id": "d929c5fb-573d-4978-99b7-67529fdb998e",
                 "name": "Ally",
                 "description": "Ally role",
                 "composite": false,
@@ -31,6 +35,16 @@
                 "attributes": {}
             },
             {
+                "id": "383da329-430c-4559-845c-5a55aebf3715",
+                "name": "User",
+                "description": "User role",
+                "composite": false,
+                "clientRole": false,
+                "containerId": "234d0115-645b-4854-b84f-f01ba3bbc1c1",
+                "attributes": {}
+            },
+            {
+                "id": "d1f976ca-b362-4d4b-92f1-91a7363f280b",
                 "name": "offline_access",
                 "description": "${role_offline-access}",
                 "composite": false,
@@ -39,6 +53,7 @@
                 "attributes": {}
             },
             {
+                "id": "4cf468dc-5646-4c47-b63d-5a50f150e2d0",
                 "name": "default-roles",
                 "composite": true,
                 "composites": {
@@ -54,14 +69,6 @@
                         ]
                     }
                 },
-                "clientRole": false,
-                "containerId": "234d0115-645b-4854-b84f-f01ba3bbc1c1",
-                "attributes": {}
-            },
-            {
-                "name": "uma_authorization",
-                "description": "${role_uma_authorization}",
-                "composite": false,
                 "clientRole": false,
                 "containerId": "234d0115-645b-4854-b84f-f01ba3bbc1c1",
                 "attributes": {}
@@ -97,25 +104,37 @@
                             "realm-management": [
                                 "view-events",
                                 "query-clients",
-                                "view-users",
+                                "query-organizations",
                                 "view-identity-providers",
+                                "view-users",
                                 "view-realm",
                                 "manage-users",
-                                "view-clients",
+                                "manage-organizations",
                                 "manage-authorization",
+                                "view-clients",
                                 "create-client",
                                 "query-groups",
                                 "view-authorization",
                                 "manage-clients",
                                 "manage-identity-providers",
                                 "manage-realm",
-                                "query-users",
+                                "view-organizations",
                                 "query-realms",
-                                "manage-events",
-                                "impersonation"
+                                "query-users",
+                                "impersonation",
+                                "manage-events"
                             ]
                         }
                     },
+                    "clientRole": true,
+                    "containerId": "9deb561d-3842-4af2-9853-6718de0cd933",
+                    "attributes": {}
+                },
+                {
+                    "id": "b1bc39ad-f325-4b64-aa12-b3116963ee17",
+                    "name": "query-organizations",
+                    "description": "${role_query-organizations}",
+                    "composite": false,
                     "clientRole": true,
                     "containerId": "9deb561d-3842-4af2-9853-6718de0cd933",
                     "attributes": {}
@@ -150,6 +169,15 @@
                     "id": "2417f91a-bdd7-419c-83f0-10a268c0863d",
                     "name": "view-realm",
                     "description": "${role_view-realm}",
+                    "composite": false,
+                    "clientRole": true,
+                    "containerId": "9deb561d-3842-4af2-9853-6718de0cd933",
+                    "attributes": {}
+                },
+                {
+                    "id": "36b64cf7-87b7-48e4-b37c-402ddd643867",
+                    "name": "manage-organizations",
+                    "description": "${role_manage-organizations}",
                     "composite": false,
                     "clientRole": true,
                     "containerId": "9deb561d-3842-4af2-9853-6718de0cd933",
@@ -244,6 +272,22 @@
                     "attributes": {}
                 },
                 {
+                    "id": "fd349369-43d1-46af-a4cb-8696518333b6",
+                    "name": "view-organizations",
+                    "description": "${role_view-organizations}",
+                    "composite": true,
+                    "composites": {
+                        "client": {
+                            "realm-management": [
+                                "query-organizations"
+                            ]
+                        }
+                    },
+                    "clientRole": true,
+                    "containerId": "9deb561d-3842-4af2-9853-6718de0cd933",
+                    "attributes": {}
+                },
+                {
                     "id": "60fa2a67-82bc-48f3-bc4c-31f5a72b9334",
                     "name": "query-realms",
                     "description": "${role_query-realms}",
@@ -280,10 +324,11 @@
                     "attributes": {}
                 }
             ],
+            "sso-custom-api": [],
             "security-admin-console": [],
             "admin-cli": [],
-            "bt-cm-client": [],
             "account-console": [],
+            "bt-cm-client-backend": [],
             "broker": [
                 {
                     "id": "36f7a4b0-d337-4bf8-af29-3627acd9c674",
@@ -383,10 +428,10 @@
                     "attributes": {}
                 }
             ],
-            "bt-cm-client-backend": [],
-            "sso-custom-api": []
+            "bt-cm-client": []
         }
     },
+    "groups": [],
     "defaultRole": {
         "id": "4cf468dc-5646-4c47-b63d-5a50f150e2d0",
         "name": "default-roles",
@@ -396,14 +441,22 @@
     },
     "users": [
         {
+            "id": "21cd72b8-dee6-43e5-ba79-c04598950e9a",
             "username": "service-account-bt-cm-client-backend",
+            "emailVerified": false,
             "enabled": true,
+            "createdTimestamp": 1795615548186,
+            "totp": false,
             "serviceAccountClientId": "bt-cm-client-backend",
+            "disableableCredentialTypes": [],
+            "requiredActions": [],
             "clientRoles": {
                 "realm-management": [
                     "view-users"
                 ]
-            }
+            },
+            "notBefore": 0,
+            "groups": []
         },
         {
             "id": "4753817c-7b3a-4a3b-92e5-70fa0f310450",
@@ -774,12 +827,15 @@
             "protocol": "openid-connect",
             "attributes": {
                 "realm_client": "false",
-                "client.use.lightweight.access.token.enabled": "true"
+                "client.use.lightweight.access.token.enabled": "true",
+                "post.logout.redirect.uris": "+"
             },
             "authenticationFlowBindingOverrides": {},
             "fullScopeAllowed": true,
             "nodeReRegistrationTimeout": 0,
-            "defaultClientScopes": [],
+            "defaultClientScopes": [
+                "kc-admin-api"
+            ],
             "optionalClientScopes": []
         },
         {
@@ -803,7 +859,8 @@
             "frontchannelLogout": false,
             "protocol": "openid-connect",
             "attributes": {
-                "realm_client": "true"
+                "realm_client": "true",
+                "post.logout.redirect.uris": "+"
             },
             "authenticationFlowBindingOverrides": {},
             "fullScopeAllowed": false,
@@ -854,56 +911,6 @@
             "optionalClientScopes": []
         },
         {
-            "id": "cc834473-0e45-4d26-bf52-7b814b5b59a8",
-            "clientId": "sso-custom-api",
-            "surrogateAuthRequired": false,
-            "enabled": true,
-            "alwaysDisplayInConsole": false,
-            "clientAuthenticatorType": "client-secret",
-            "secret": "BACK3ND-S3CR3T-K3Y",
-            "redirectUris": [
-                "*"
-            ],
-            "webOrigins": [
-                "*"
-            ],
-            "notBefore": 0,
-            "bearerOnly": false,
-            "consentRequired": false,
-            "standardFlowEnabled": true,
-            "implicitFlowEnabled": false,
-            "directAccessGrantsEnabled": true,
-            "serviceAccountsEnabled": true,
-            "publicClient": false,
-            "frontchannelLogout": true,
-            "protocol": "openid-connect",
-            "attributes": {
-                "realm_client": "false",
-                "post.logout.redirect.uris": "+"
-            },
-            "authenticationFlowBindingOverrides": {},
-            "fullScopeAllowed": true,
-            "nodeReRegistrationTimeout": -1,
-            "protocolMappers": [
-                {
-                    "id": "36901f11-5ef4-4ff1-a4c6-13840f068803",
-                    "name": "sso-custom-api",
-                    "protocol": "openid-connect",
-                    "protocolMapper": "oidc-audience-mapper",
-                    "consentRequired": false,
-                    "config": {
-                        "included.client.audience": "sso-custom-api",
-                        "id.token.claim": "false",
-                        "lightweight.claim": "false",
-                        "access.token.claim": "true",
-                        "introspection.token.claim": "true"
-                    }
-                }
-            ],
-            "defaultClientScopes": [],
-            "optionalClientScopes": []
-        },
-        {
             "id": "388f1154-0fc6-4a65-b3ae-b415ecf8b71b",
             "clientId": "bt-cm-client-backend",
             "surrogateAuthRequired": false,
@@ -930,7 +937,9 @@
             "authenticationFlowBindingOverrides": {},
             "fullScopeAllowed": true,
             "nodeReRegistrationTimeout": -1,
-            "defaultClientScopes": [],
+            "defaultClientScopes": [
+                "kc-admin-api"
+            ],
             "optionalClientScopes": [
                 "offline_access"
             ]
@@ -956,7 +965,8 @@
             "frontchannelLogout": false,
             "protocol": "openid-connect",
             "attributes": {
-                "realm_client": "true"
+                "realm_client": "true",
+                "post.logout.redirect.uris": "+"
             },
             "authenticationFlowBindingOverrides": {},
             "fullScopeAllowed": false,
@@ -1014,6 +1024,59 @@
                         "access.token.claim": "true",
                         "claim.name": "locale",
                         "jsonType.label": "String"
+                    }
+                }
+            ],
+            "defaultClientScopes": [
+                "kc-admin-api"
+            ],
+            "optionalClientScopes": []
+        },
+        {
+            "id": "cc834473-0e45-4d26-bf52-7b814b5b59a8",
+            "clientId": "sso-custom-api",
+            "surrogateAuthRequired": false,
+            "enabled": true,
+            "alwaysDisplayInConsole": false,
+            "clientAuthenticatorType": "client-secret",
+            "secret": "BACK3ND-S3CR3T-K3Y",
+            "redirectUris": [
+                "*"
+            ],
+            "webOrigins": [
+                "*"
+            ],
+            "notBefore": 0,
+            "bearerOnly": false,
+            "consentRequired": false,
+            "standardFlowEnabled": true,
+            "implicitFlowEnabled": false,
+            "directAccessGrantsEnabled": true,
+            "serviceAccountsEnabled": true,
+            "publicClient": false,
+            "frontchannelLogout": true,
+            "protocol": "openid-connect",
+            "attributes": {
+                "realm_client": "false",
+                "post.logout.redirect.uris": "+"
+            },
+            "authenticationFlowBindingOverrides": {},
+            "fullScopeAllowed": true,
+            "nodeReRegistrationTimeout": -1,
+            "protocolMappers": [
+                {
+                    "id": "36901f11-5ef4-4ff1-a4c6-13840f068803",
+                    "name": "sso-custom-api",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-audience-mapper",
+                    "consentRequired": false,
+                    "config": {
+                        "included.client.audience": "sso-custom-api",
+                        "id.token.claim": "false",
+                        "lightweight.claim": "false",
+                        "introspection.token.claim": "true",
+                        "access.token.claim": "true",
+                        "userinfo.token.claim": "false"
                     }
                 }
             ],
@@ -1579,13 +1642,36 @@
             }
         },
         {
+            "id": "8319d83c-6e6f-400b-b78f-375282d413bc",
+            "name": "kc-admin-api",
+            "description": "Grants access to the Keycloak Admin REST API by adding its required audience to the token",
+            "protocol": "openid-connect",
+            "attributes": {
+                "include.in.token.scope": "true",
+                "display.on.consent.screen": "false"
+            },
+            "protocolMappers": [
+                {
+                    "id": "cb533ea3-9edb-47b6-b6c5-46f627393f83",
+                    "name": "admin-api-audience",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-admin-api-audience-mapper",
+                    "consentRequired": false,
+                    "config": {
+                        "lightweight.claim": "true",
+                        "introspection.token.claim": "true",
+                        "access.token.claim": "true"
+                    }
+                }
+            ]
+        },
+        {
             "id": "09f6c648-89ac-4980-b05a-72307be3f00e",
             "name": "web-origins",
             "description": "OpenID Connect scope for add allowed web origins to the access token",
             "protocol": "openid-connect",
             "attributes": {
                 "include.in.token.scope": "false",
-                "consent.screen.text": "",
                 "display.on.consent.screen": "false"
             },
             "protocolMappers": [
@@ -1596,13 +1682,14 @@
                     "protocolMapper": "oidc-allowed-origins-mapper",
                     "consentRequired": false,
                     "config": {
-                        "introspection.token.claim": "true",
-                        "access.token.claim": "true"
+                        "access.token.claim": "true",
+                        "introspection.token.claim": "true"
                     }
                 }
             ]
         }
     ],
+    "defaultDefaultClientScopes": [],
     "defaultOptionalClientScopes": [
         "offline_access"
     ],
@@ -1644,13 +1731,13 @@
                 "subComponents": {},
                 "config": {
                     "allowed-protocol-mapper-types": [
-                        "oidc-usermodel-property-mapper",
                         "oidc-address-mapper",
-                        "oidc-full-name-mapper",
-                        "saml-user-attribute-mapper",
-                        "oidc-usermodel-attribute-mapper",
                         "saml-user-property-mapper",
+                        "oidc-full-name-mapper",
+                        "oidc-usermodel-attribute-mapper",
+                        "oidc-usermodel-property-mapper",
                         "saml-role-list-mapper",
+                        "saml-user-attribute-mapper",
                         "oidc-sha256-pairwise-sub-mapper"
                     ]
                 }
@@ -1690,14 +1777,14 @@
                 "subComponents": {},
                 "config": {
                     "allowed-protocol-mapper-types": [
-                        "saml-user-property-mapper",
                         "oidc-usermodel-attribute-mapper",
-                        "saml-role-list-mapper",
+                        "saml-user-attribute-mapper",
                         "oidc-full-name-mapper",
+                        "saml-user-property-mapper",
                         "oidc-sha256-pairwise-sub-mapper",
+                        "saml-role-list-mapper",
                         "oidc-usermodel-property-mapper",
-                        "oidc-address-mapper",
-                        "saml-user-attribute-mapper"
+                        "oidc-address-mapper"
                     ]
                 }
             },
@@ -1779,6 +1866,7 @@
             }
         ]
     },
+    "internationalizationEnabled": false,
     "authenticationFlows": [
         {
             "id": "5adf39ea-e194-48d9-8405-a81ed62d6184",
