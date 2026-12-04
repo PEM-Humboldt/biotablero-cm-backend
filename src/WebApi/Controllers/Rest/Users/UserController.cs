@@ -51,7 +51,7 @@ public class UserController(IWebTools webTools,
     /// <returns>Entities list from parameters.</returns>
     [HttpGet("ByRoles")]
     [Authorize(Roles = IamConstants.RoleModuleAdmin)]
-    [OpenApiResponse(StatusCodes.Status200OK, typeof(UserOdataResponseExample))]
+    [OpenApiResponse(StatusCodes.Status200OK, typeof(UsersByRolesOdataResponseExample))]
     public async Task<IActionResult> GetOdataListByRoles(ODataQueryOptions<ExternalUser> queryOptions, CancellationToken ct)
     {
         var response = await entityService.GetListByRolesAsync(queryOptions.Request.QueryString.Value ?? string.Empty, ct);
