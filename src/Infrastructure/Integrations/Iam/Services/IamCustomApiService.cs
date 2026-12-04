@@ -44,21 +44,14 @@ ICustomApiKeycloakTokenProvider tokenProvider, ILogger logger) : IIamCustomApiSe
     }
 
     /// <inheritdoc/>
-    public async Task<List<ExternalUser>> GetUsersDataByRolesAsync(string[] roles, bool include, string query, CancellationToken ct = default)
+    public async Task<List<ExternalUser>> GetUsersDataByRolesAsync(string query, CancellationToken ct = default)
     {
         try
         {
             var token = await tokenProvider.GetTokenAsync(ct);
             httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
-            var initialQuery = $"include={include}";
-
-            for (int i = 0; i < roles.Length; i++)
-            {
-                initialQuery += $"&roles={roles[i]}";
-            }
-
-            var response = await httpClient.GetAsync($"/User/ByRoles?include={include}&roles=Admin&{query}", ct);
+            var response = await httpClient.GetAsync($"/User/ByRoles{query}", ct);
             response.EnsureSuccessStatusCode();
 
             var content = await response.Content.ReadAsStringAsync(ct);

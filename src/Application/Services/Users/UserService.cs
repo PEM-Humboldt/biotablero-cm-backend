@@ -123,12 +123,12 @@ public class UserService : IUserService
     }
 
     /// <inheritdoc/>
-    public async Task<CustomWebResponse> GetListByRolesAsync(string[] roles, bool include, string query, CancellationToken ct = default)
+    public async Task<CustomWebResponse> GetListByRolesAsync(string query, CancellationToken ct = default)
     {
         try
         {
             // Get users data
-            var users = await iamCustomApiService.GetUsersDataByRolesAsync(roles, include, query, ct);
+            var users = await iamCustomApiService.GetUsersDataByRolesAsync(query, ct);
 
             var odataResponse = new ODataResponse<ExternalUser>()
             {
