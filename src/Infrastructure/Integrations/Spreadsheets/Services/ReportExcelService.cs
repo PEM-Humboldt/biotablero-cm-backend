@@ -23,6 +23,7 @@ using IAVH.BioTablero.CM.Infrastructure.Integrations.Spreadsheets.Interfaces;
 public class ReportExcelService<TDto>(IServiceProvider serviceProvider) : IReportService<TDto>
     where TDto : class, IDto
 {
+    private const int MaxCharactersByCell = 32767;
     private readonly IServiceProvider serviceProvider = serviceProvider;
 
     /// <inheritdoc/>
@@ -132,7 +133,8 @@ public class ReportExcelService<TDto>(IServiceProvider serviceProvider) : IRepor
         }
         else
         {
-            cell.Value = value.ToString();
+            var valueStr = value.ToString() ?? string.Empty;
+            cell.Value = valueStr.Length <= MaxCharactersByCell ? valueStr : valueStr[..MaxCharactersByCell];
         }
     }
 }

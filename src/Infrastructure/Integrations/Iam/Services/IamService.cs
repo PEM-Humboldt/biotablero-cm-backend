@@ -13,6 +13,8 @@ using System.Threading.Tasks;
 using IAVH.BioTablero.CM.Application.Interfaces.ExternalServices.Iam;
 using IAVH.BioTablero.CM.Core.Domain.Models.Iam;
 
+using Serilog;
+
 using static IAVH.BioTablero.CM.Core.Domain.Utils.Enums.IamEnums;
 
 /// <summary>
@@ -21,10 +23,12 @@ using static IAVH.BioTablero.CM.Core.Domain.Utils.Enums.IamEnums;
 /// <param name="httpClient">HTTP Client.</param>
 /// <param name="tokenProvider">Keycloak token provider.</param>
 /// <param name="customApiService">Keycloak Custom API service.</param>
+/// <param name="logger">System logger.</param>
 public class IamService(
     HttpClient httpClient,
     IKeycloakTokenProvider tokenProvider,
-    IIamCustomApiService customApiService) : IIamService
+    IIamCustomApiService customApiService,
+    ILogger logger) : IIamService
 {
     /// <inheritdoc/>
     public async Task<bool> UserExistsAsync(string username, CancellationToken ct = default)
@@ -65,17 +69,25 @@ public class IamService(
     /// <inheritdoc/>
     public async Task<IEnumerable<ExternalUser>> GetAllEnabledUsersDataAsync(CancellationToken ct = default)
     {
-        var token = await tokenProvider.GetTokenAsync(ct);
+        try
+        {
+            var token = await tokenProvider.GetTokenAsync(ct);
 
-        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
-        var response = await httpClient.GetAsync($"users?enabled=true&emailVerified=true", ct);
+            var response = await httpClient.GetAsync($"users?enabled=true&emailVerified=true", ct);
 
-        response.EnsureSuccessStatusCode();
+            response.EnsureSuccessStatusCode();
 
-        var content = await response.Content.ReadAsStringAsync(ct);
+            var content = await response.Content.ReadAsStringAsync(ct);
 
-        return MapKeycloakUsers(content);
+            return MapKeycloakUsers(content);
+        }
+        catch (HttpRequestException ex)
+        {
+            logger.Error(ex, "Http request error while get users data");
+            return [];
+        }
     }
 
     /// <summary>
@@ -87,24 +99,31 @@ public class IamService(
     /// <returns>User data.</returns>
     private async Task<ExternalUser?> GetKeycloakUserDataAsync(UserVariable userVariableName, string userVariableValue, CancellationToken ct = default)
     {
-        var token = await tokenProvider.GetTokenAsync(ct);
-
-        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-
-        var response = await httpClient.GetAsync($"users?exact=true&{userVariableName.ToString().ToLowerInvariant()}={Uri.EscapeDataString(userVariableValue)}", ct);
-
-        if (response.StatusCode == HttpStatusCode.NotFound)
+        try
         {
+            var token = await tokenProvider.GetTokenAsync(ct);
+
+            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            var response = await httpClient.GetAsync($"users?exact=true&{userVariableName.ToString().ToLowerInvariant()}={Uri.EscapeDataString(userVariableValue)}", ct);
+
+            if (response.StatusCode == HttpStatusCode.NotFound)
+            {
+                return null;
+            }
+
+            response.EnsureSuccessStatusCode();
+
+            var content = await response.Content.ReadAsStringAsync(ct);
+            var users = MapKeycloakUsers(content);
+
+            return users.FirstOrDefault();
+        }
+        catch (HttpRequestException ex)
+        {
+            logger.Error(ex, "Http request error while get user data");
             return null;
         }
-
-        response.EnsureSuccessStatusCode();
-
-        var content = await response.Content.ReadAsStringAsync(ct);
-
-        var users = MapKeycloakUsers(content);
-
-        return users.FirstOrDefault();
     }
 
     /// <summary>
