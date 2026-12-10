@@ -34,7 +34,7 @@ RUN dotnet publish ./src/WebApi/WebApi.csproj \
 FROM mcr.microsoft.com/dotnet/aspnet:$ASP_VERSION
 
 # Install packages
-RUN apk add --no-cache krb5-libs curl fontconfig
+RUN apk add --no-cache curl fontconfig
 
 ## Copy compiled project and assign ownership
 WORKDIR /app
