@@ -82,13 +82,13 @@ public class TopicVersionService : ServiceRead<TopicVersion, TopicVersionDto, in
 
         await entityRepository.UpdateAsync(entity, ct);
 
-        entityData = (TopicVersionDto)mapperBasic.Map(entity);
+        var entityDataBase = mapperBasic.Map(entity);
 
-        logger.AddLog(LogType.Update, "Updated topic version", "{@EntityData}", entityData);
+        logger.AddLog(LogType.Update, "Updated topic version", "{@EntityData}", entityDataBase);
 
         return new()
         {
-            ResponseBody = entityData,
+            ResponseBody = entityDataBase,
         };
     }
 }
