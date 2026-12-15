@@ -18,4 +18,12 @@ public interface IIamCustomApiService
     /// <param name="ct">Cancellation token.</param>
     /// <returns>Users data.</returns>
     Task<List<ExternalUser>> GetUsersDataAsync(string query, CancellationToken ct = default);
+
+    /// <summary>
+    /// Get users data by roles.
+    /// </summary>
+    /// <param name="query">OData query.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Users data.</returns>
+    Task<List<ExternalUser>> GetUsersDataByRolesAsync(string query, CancellationToken ct = default);
 }
