@@ -28,4 +28,12 @@ public interface IUserService
     /// <param name="ct">Cancellation token.</param>
     /// <returns>Process result.</returns>
     Task<CustomWebResponse> GetListAsync(ODataQueryOptions<ExternalUser> queryOptions, CancellationToken ct = default);
+
+    /// <summary>
+    /// Get elements list by roles (OData).
+    /// </summary>
+    /// <param name="query">OData query.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Process result.</returns>
+    Task<CustomWebResponse> GetListByRolesAsync(string query, CancellationToken ct = default);
 }

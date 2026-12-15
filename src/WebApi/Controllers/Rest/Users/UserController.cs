@@ -42,4 +42,19 @@ public class UserController(IWebTools webTools,
         var response = await entityService.GetListAsync(queryOptions, ct);
         return webTools.CustomResponse(response);
     }
+
+    /// <summary>
+    /// Get entities by roles (paginated).
+    /// </summary>
+    /// <param name="queryOptions">OData query options.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Entities list from parameters.</returns>
+    [HttpGet("ByRoles")]
+    [Authorize(Roles = IamConstants.RoleModuleAdmin)]
+    [OpenApiResponse(StatusCodes.Status200OK, typeof(UsersByRolesOdataResponseExample))]
+    public async Task<IActionResult> GetOdataListByRoles(ODataQueryOptions<ExternalUser> queryOptions, CancellationToken ct)
+    {
+        var response = await entityService.GetListByRolesAsync(queryOptions.Request.QueryString.Value ?? string.Empty, ct);
+        return webTools.CustomResponse(response);
+    }
 }

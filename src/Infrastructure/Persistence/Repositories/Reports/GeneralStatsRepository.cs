@@ -184,14 +184,13 @@ public class GeneralStatsRepository(GeneralContext dbContext) : IGeneralStatsRep
 
     /// <inheritdoc/>
     public async Task<List<Tag>> GetEcosystemsAsync(int? departmentId, int? initiativeId, CancellationToken ct = default) =>
-        await dbContext.InitiativeTags
-            .Where(e => e.Initiative!.Enabled && e.Tag!.CategoryId == (int)TagCategoryEnum.Ecosystem &&
+        await dbContext.TopicTags
+            .Where(e => e.Topic!.Initiative!.Enabled && e.Tag!.CategoryId == (int)TagCategoryEnum.Ecosystem &&
                 (departmentId == null ||
-                    e.Initiative.MainLocationId == departmentId ||
-                    e.Initiative.InitiativeLocations!.Any(e =>
+                    e.Topic.TopicLocations!.Any(e =>
                         (e.LocationId == departmentId && e.Location!.Level == (byte)LocationLevel.Department) ||
                         (e.Location!.ParentId == departmentId && e.Location.Level == (byte)LocationLevel.Municipality))) &&
-                (initiativeId == null || e.InitiativeId == initiativeId))
+                (initiativeId == null || e.Topic.InitiativeId == initiativeId))
             .Select(e => e.Tag!)
             .Distinct()
             .ToListAsync(ct);
