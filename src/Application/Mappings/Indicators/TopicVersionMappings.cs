@@ -6,6 +6,7 @@ using System.Linq;
 using IAVH.BioTablero.CM.Application.DTOs.Indicators;
 using IAVH.BioTablero.CM.Application.Interfaces.General.Mapper;
 using IAVH.BioTablero.CM.Application.Mappings.General;
+using IAVH.BioTablero.CM.Application.Utils;
 using IAVH.BioTablero.CM.Core.Domain.Entities.Indicators;
 
 /// <summary>
@@ -20,36 +21,19 @@ public class TopicVersionMappings(
     {
         ArgumentNullException.ThrowIfNull(entity);
 
-        return new()
+        var dto = IndicatorUtils.TopicVersion.Map(entity);
+        var dtoComplete = IndicatorUtils.TopicVersion.Map(dto);
+        dtoComplete!.Groups = entity.Groups?.Select(e => new TopicGroupDto()
         {
-            Id = entity.Id,
-            TopicId = entity.TopicId,
-            CreationDate = entity.CreationDate,
-            Version = entity.Version,
-            Description = entity.Description,
-            Considerations = entity.Considerations,
-            Interpretation = entity.Interpretation,
-            Methodology = entity.Methodology,
-            Authorship = entity.Authorship,
-            Groups = entity.Groups?.Select(e => new TopicGroupDto()
-            {
-                Id = e.Id,
-                Category = categoryMappings.Map(e.Category),
-                Values = e.Values?.Select(indicatorValueMappings.Map),
-            }),
-        };
+            Id = e.Id,
+            Category = categoryMappings.Map(e.Category),
+            Values = e.Values?.Select(indicatorValueMappings.Map),
+        });
+
+        return dtoComplete;
     }
 
     /// <inheritdoc/>
     public void Update(TopicVersion entity, TopicVersionDto dto)
-    {
-        ArgumentNullException.ThrowIfNull(entity);
-        ArgumentNullException.ThrowIfNull(dto);
-
-        entity.Description = dto.Description;
-        entity.Methodology = dto.Methodology;
-        entity.Interpretation = dto.Interpretation;
-        entity.Considerations = dto.Considerations;
-        entity.Authorship = dto.Authorship;
-    }
+        => IndicatorUtils.TopicVersion.Update(entity, dto);
 }

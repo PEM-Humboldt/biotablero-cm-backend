@@ -92,6 +92,7 @@ public static class ConfigMappings
         services.AddSingleton<IMapperRead<TopicType, TopicTypeDto>, TopicTypeMappings>();
         services.AddSingleton<IMapperRead<IndicatorValue, IndicatorValueDto>, IndicatorValueMappings>();
         services.AddSingleton<IMapperReadAndUpdate<TopicVersion, TopicVersionDto>, TopicVersionMappings>();
+        services.AddSingleton<IMapperReadAndUpdate<TopicVersion, TopicVersionBaseDto>, TopicVersionBaseMappings>();
         services.AddSingleton<IMapperRead<IndicatorType, IndicatorTypeDto>, IndicatorTypeMappings>();
         services.AddSingleton<IMapperRead<CentralActor, CentralActorDto>, CentralActorMappings>();
 
