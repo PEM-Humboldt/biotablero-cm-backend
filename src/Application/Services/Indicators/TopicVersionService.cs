@@ -25,6 +25,7 @@ using static IAVH.BioTablero.CM.Core.Domain.Utils.Enums.LogEnums;
 /// </summary>
 public class TopicVersionService : ServiceRead<TopicVersion, TopicVersionDto, int>, ITopicVersionService
 {
+    private new readonly ITopicVersionRepository entityRepository;
     private readonly ILogger logger;
     private readonly IMapperReadAndUpdate<TopicVersion, TopicVersionBaseDto> mapperBasic;
     private readonly IValidator<TopicVersionDto> entityValidator;
@@ -47,6 +48,7 @@ public class TopicVersionService : ServiceRead<TopicVersion, TopicVersionDto, in
         IValidationErrorTranslator errorTranslator)
     : base(entityRepository, mapper, errorTranslator)
     {
+        this.entityRepository = entityRepository;
         this.entityValidator = entityValidator;
         this.logger = logger;
         this.mapperBasic = mapperBasic;
@@ -67,7 +69,7 @@ public class TopicVersionService : ServiceRead<TopicVersion, TopicVersionDto, in
         }
 
         // Validate entity
-        var entity = await entityRepository.GetByIdAsync(id, ct);
+        var entity = await entityRepository.GetBaseByIdAsync(id, ct);
 
         if (entity == null)
         {
