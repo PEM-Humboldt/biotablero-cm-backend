@@ -39,6 +39,12 @@ public class TopicVersionRepository(
             .FirstOrDefaultAsync(ct);
 
     /// <inheritdoc/>
+    public async Task<TopicVersion?> GetBaseByIdAsync(int id, CancellationToken ct = default) =>
+        await dbContext.TopicVersions
+            .Where(e => e.Id == id)
+            .FirstOrDefaultAsync(ct);
+
+    /// <inheritdoc/>
     public async Task<int> GetLastVersionAsync(int topicId, CancellationToken ct = default) =>
         await dbContext.TopicVersions
             .Where(e => e.TopicId == topicId)

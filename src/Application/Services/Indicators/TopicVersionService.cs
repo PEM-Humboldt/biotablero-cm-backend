@@ -25,8 +25,9 @@ using static IAVH.BioTablero.CM.Core.Domain.Utils.Enums.LogEnums;
 /// </summary>
 public class TopicVersionService : ServiceRead<TopicVersion, TopicVersionDto, int>, ITopicVersionService
 {
+    private new readonly ITopicVersionRepository entityRepository;
     private readonly ILogger logger;
-    private new readonly IMapperReadAndUpdate<TopicVersion, TopicVersionDto> mapper;
+    private readonly IMapperReadAndUpdate<TopicVersion, TopicVersionBaseDto> mapperBasic;
     private readonly IValidator<TopicVersionDto> entityValidator;
 
     /// <summary>
@@ -36,18 +37,21 @@ public class TopicVersionService : ServiceRead<TopicVersion, TopicVersionDto, in
     /// <param name="entityValidator">Entity validator.</param>
     /// <param name="logger">System logger.</param>
     /// <param name="mapper">Entity mapper.</param>
+    /// <param name="mapperBasic">Entity mapper for basic data.</param>
     /// <param name="errorTranslator">Error translator.</param>
     public TopicVersionService(
         ITopicVersionRepository entityRepository,
         IValidator<TopicVersionDto> entityValidator,
         ILogger logger,
         IMapperReadAndUpdate<TopicVersion, TopicVersionDto> mapper,
+        IMapperReadAndUpdate<TopicVersion, TopicVersionBaseDto> mapperBasic,
         IValidationErrorTranslator errorTranslator)
     : base(entityRepository, mapper, errorTranslator)
     {
+        this.entityRepository = entityRepository;
         this.entityValidator = entityValidator;
         this.logger = logger;
-        this.mapper = mapper;
+        this.mapperBasic = mapperBasic;
     }
 
     /// <inheritdoc/>
@@ -65,7 +69,7 @@ public class TopicVersionService : ServiceRead<TopicVersion, TopicVersionDto, in
         }
 
         // Validate entity
-        var entity = await entityRepository.GetByIdAsync(id, ct);
+        var entity = await entityRepository.GetBaseByIdAsync(id, ct);
 
         if (entity == null)
         {
@@ -76,17 +80,17 @@ public class TopicVersionService : ServiceRead<TopicVersion, TopicVersionDto, in
         }
 
         // Update entity data
-        mapper.Update(entity, entityData);
+        mapperBasic.Update(entity, entityData);
 
         await entityRepository.UpdateAsync(entity, ct);
 
-        entityData = mapper.Map(entity);
+        var entityDataBase = mapperBasic.Map(entity);
 
-        logger.AddLog(LogType.Update, "Updated topic version", "{@EntityData}", entityData);
+        logger.AddLog(LogType.Update, "Updated topic version", "{@EntityData}", entityDataBase);
 
         return new()
         {
-            ResponseBody = entityData,
+            ResponseBody = entityDataBase,
         };
     }
 }
