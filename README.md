@@ -7,27 +7,22 @@ Built with .NET 10.0.
 ## Requirements
 
 * [.NET 10.0 (SDK)](https://dotnet.microsoft.com/en-us/download)
+* [dependent services](#dependent-services)
+
+## Dependent Services
+
+This project relies on the following external services. Ensure they are running and reachable with the configuration defined in `.env` before starting the application or running migrations.
+
+- `PostgreSQL` with `PostGIS`
+- `S3 Bucket` (`LocalStack` for local environments)
+- `Keycloak` (For user management and authentication)
+- `SMTP Server` (`MailHog` for local environments)
 
 ## Getting Started
 
 ### Environment Variables
 
 Generate a `.env` file with the project parameters. You can generate the file based on the `sample.env` example.
-
-### Run containers (for development environment)
-
-```sh
-docker compose -f docker-compose-dev.yml -p cm-local up
-```
-
-> **Note:** When running this command for the first time, it's recommended to verify that the project bucket was built correctly with the `docker logs bt-cm-localstack` command. If you encounter an execution permission error, run these commands:
-
-```sh
-# Add execution permissions to custom script
-docker exec bt-cm-localstack chmod +x /etc/localstack/init/ready.d/script.sh
-# Restart localstack container
-docker restart bt-cm-localstack
-```
 
 ### Install dependencies
 
