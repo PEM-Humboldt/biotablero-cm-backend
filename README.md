@@ -7,6 +7,16 @@ Built with .NET 10.0.
 ## Requirements
 
 * [.NET 10.0 (SDK)](https://dotnet.microsoft.com/en-us/download)
+* [dependent services](#dependent-services)
+
+## Dependent Services
+
+This project relies on the following external services. Ensure they are running and reachable with the configuration defined in `.env` before starting the application or running migrations.
+
+- `PostgreSQL` with `PostGIS`
+- `S3 Bucket` (`LocalStack` for local environments)
+- `Keycloak` (For user management and authentication)
+- `SMTP Server` (`MailHog` for local environments)
 
 ## Getting Started
 
